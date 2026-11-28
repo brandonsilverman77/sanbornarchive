@@ -109,7 +109,7 @@ export function getFaqJsonLd() {
         name: 'How long does shipping take?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Each print is custom framed to order and ships in 7–10 business days. Shipping is free on orders over $200.',
+          text: 'Each print is framed to order. Shipping options and prices depend on the destination and appear at checkout.',
         },
       },
       {

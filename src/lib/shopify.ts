@@ -1,3 +1,4 @@
+import { holidayAdSource } from './print-analytics';
 import { createStorefrontApiClient, type StorefrontApiClient } from '@shopify/storefront-api-client';
 
 let _client: StorefrontApiClient | null = null;
@@ -12,7 +13,7 @@ function getClient(): StorefrontApiClient {
     _client = createStorefrontApiClient({
       storeDomain: domain,
       publicAccessToken: token,
-      apiVersion: '2025-04',
+      apiVersion: '2026-10',
     });
   }
   return _client;
@@ -120,7 +121,7 @@ export async function createCart(
     {
       variables: {
         input: {
-          lines: [{ merchandiseId: variantId, quantity }],
+          lines: [{ merchandiseId: variantId, quantity, attributes: holidayAdSource() }],
         },
       },
     }
@@ -130,7 +131,11 @@ export async function createCart(
     throw new Error(errors.message || 'Failed to create cart');
   }
 
-  return data.cartCreate.cart;
+  const result = data?.cartCreate;
+  if (!result?.cart || result.userErrors?.length || !result.cart.lines.edges.some(
+    (edge: { node: CartLineItem }) => edge.node.merchandise.id === variantId
+  )) throw new Error('Shopify could not add this size');
+  return result.cart;
 }
 
 export async function getCart(cartId: string): Promise<Cart | null> {
@@ -174,7 +179,7 @@ export async function addToCart(
     {
       variables: {
         cartId,
-        lines: [{ merchandiseId: variantId, quantity }],
+        lines: [{ merchandiseId: variantId, quantity, attributes: holidayAdSource() }],
       },
     }
   );
@@ -183,7 +188,11 @@ export async function addToCart(
     throw new Error(errors.message || 'Failed to add to cart');
   }
 
-  return data.cartLinesAdd.cart;
+  const result = data?.cartLinesAdd;
+  if (!result?.cart || result.userErrors?.length || !result.cart.lines.edges.some(
+    (edge: { node: CartLineItem }) => edge.node.merchandise.id === variantId
+  )) throw new Error('Shopify could not add this size');
+  return result.cart;
 }
 
 export async function removeFromCart(

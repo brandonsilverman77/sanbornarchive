@@ -1,3 +1,4 @@
+import catalogDimensions from '@/data/print-dimensions.json';
 // --- Size tiers (based on longest edge in inches) ---
 
 export const PRINT_SIZE_TIERS = [
@@ -53,11 +54,12 @@ export function getPrintDimensions(
 /**
  * Get size options with dimensions calculated for a specific map's aspect ratio.
  */
-export function getPrintSizes(aspectRatio: number) {
-  return PRINT_SIZE_TIERS.map((tier) => ({
+export function getPrintSizes(aspectRatio: number, mapId?: string) {
+  const dimensions: Record<string, string[]> = catalogDimensions;
+  return PRINT_SIZE_TIERS.map((tier, index) => ({
     id: tier.id,
     name: tier.name,
-    description: getPrintDimensions(aspectRatio, tier.longestEdge),
+    description: (mapId && dimensions[mapId]?.[index]) || getPrintDimensions(aspectRatio, tier.longestEdge),
     price: tier.price,
   }));
 }

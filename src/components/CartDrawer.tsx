@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { trackCheckout } from '@/lib/print-analytics';
 import { useCart } from '@/context/CartContext';
 
 export default function CartDrawer() {
@@ -119,6 +120,7 @@ export default function CartDrawer() {
             </div>
             <a
               href={cart?.checkoutUrl}
+              onClick={() => cart && trackCheckout(cart)}
               className="cart-checkout-btn"
             >
               Checkout
