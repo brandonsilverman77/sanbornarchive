@@ -281,7 +281,7 @@ footer p {
 /* Responsive */
 @media (max-width: 1024px) {
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     text-align: center;
     padding: 6rem 2rem 2rem;
   }
@@ -2112,10 +2112,77 @@ footer p {
   }
 }
 
-.hero-gift-note {
-  margin-bottom: 0.3rem;
-  color: var(--color-ink-light);
-  font-weight: 600;
+.holiday-invitation {
+  --pine: #143a2e;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  width: min(100%, 29rem);
+  margin-bottom: 1.35rem;
+  padding: 1.15rem 1.4rem 1.25rem;
+  color: #fff4dc;
+  background: var(--pine);
+  text-align: left;
+  text-decoration: none;
+}
+
+.holiday-invitation::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 38%;
+  background: url('/holiday-village.webp') right center / cover no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 25%);
+}
+
+.holiday-invitation::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgb(220 198 145 / 52%);
+  pointer-events: none;
+}
+
+.holiday-invitation-label {
+  color: #dfc998;
+  font-size: .75rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.holiday-invitation-title {
+  margin: .3rem 0 .5rem;
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  line-height: .98;
+}
+
+.holiday-invitation-action {
+  width: fit-content;
+  border-bottom: 1px solid rgb(223 201 152 / 55%);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.holiday-invitation:hover .holiday-invitation-action,
+.holiday-invitation:focus-visible .holiday-invitation-action {
+  border-color: currentColor;
+}
+
+@media (max-width: 1024px) {
+  .holiday-invitation { margin-inline: auto; }
+}
+
+@media (max-width: 400px) {
+  .hero-stats { gap: clamp(.75rem, 5vw, 1.25rem); }
+  .holiday-invitation { padding-inline: 1rem; }
+  .holiday-invitation::before { left: 49%; }
+}
+
+@media (max-width: 350px) {
+  .holiday-invitation::before { left: 55%; }
+  .holiday-invitation-title { font-size: 1.45rem; }
+  .holiday-invitation-action { font-size: .95rem; }
 }
 
 .hero-gift-link {
