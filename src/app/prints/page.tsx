@@ -33,7 +33,7 @@ export default function PrintsPage() {
           <h1 className="prints-title">A framed print of their hometown</h1>
           <p className="prints-description">
             The place they grew up, met, or still call home. Historic Sanborn artwork,
-            printed on cotton paper and framed in natural hardwood. From ${startingPrice}.
+            printed on matte paper and framed in natural hardwood. From ${startingPrice}.
           </p>
         </div>
 

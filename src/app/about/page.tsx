@@ -95,7 +95,7 @@ export default function AboutPage() {
             >
               Simply Framed
             </a>
-            . Each print is produced on archival-quality cotton paper with
+            . Each print is produced on Moab Lasal Photo Matte paper with
             fade-resistant inks, custom framed with sustainably sourced hardwood,
             acid-free matting, and UV-protective glazing. They&apos;re handmade in
             the USA and shipped ready to hang.

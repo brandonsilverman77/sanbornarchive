@@ -2,10 +2,14 @@ import catalogDimensions from '@/data/print-dimensions.json';
 // --- Size tiers (based on longest edge in inches) ---
 
 export const PRINT_SIZE_TIERS = [
-  { id: 'small', name: 'Small', longestEdge: 12, price: 139 },
+  { id: 'small', name: 'Small', longestEdge: 12, price: 199 },
   { id: 'medium', name: 'Medium', longestEdge: 18, price: 299 },
   { id: 'large', name: 'Large', longestEdge: 24, price: 465 },
 ] as const;
+
+export const printSizesDescription = PRINT_SIZE_TIERS.map(
+  (tier) => `${tier.name} (${tier.longestEdge}" longest edge, $${tier.price})`
+).join(', ');
 
 export type PrintSizeId = (typeof PRINT_SIZE_TIERS)[number]['id'];
 

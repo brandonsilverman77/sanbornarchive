@@ -1,6 +1,6 @@
 import { SITE_URL, SITE_NAME } from './constants';
 import { MapImage } from './types';
-import { isPrintEnabled, PRINT_SIZE_TIERS } from './shopify-products';
+import { isPrintEnabled, PRINT_SIZE_TIERS, printSizesDescription } from './shopify-products';
 
 export function getOrganizationJsonLd() {
   return {
@@ -117,7 +117,7 @@ export function getFaqJsonLd() {
         name: 'What materials are used?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Prints are produced using giclée printing on 100% cotton, acid-free archival paper with fade-resistant inks. Frames are sustainably sourced Gallery Natural hardwood with acid-free conservation matting and UV-protective acrylic glazing.',
+          text: 'Prints are produced using giclée printing on Moab Lasal Photo Matte paper. Frames are sustainably sourced Gallery Natural hardwood with acid-free conservation matting and UV-protective acrylic glazing.',
         },
       },
       {
@@ -133,7 +133,7 @@ export function getFaqJsonLd() {
         name: 'What sizes are available?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Prints are available in three sizes: Small (12" longest edge, $139), Medium (18" longest edge, $299), and Large (24" longest edge, $465). All sizes include the frame, mat, glazing, and mounting hardware.',
+          text: `Print sizes are ${printSizesDescription}. All sizes include the frame, mat, glazing, and mounting hardware.`,
         },
       },
       {

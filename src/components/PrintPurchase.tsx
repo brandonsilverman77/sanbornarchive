@@ -48,7 +48,7 @@ export default function PrintPurchase({ map, holidayNote }: { map: MapImage; hol
           </button>
         ))}
       </div>
-      <p className="print-order-note">Artwork dimensions shown. Frame and mat included. Shipping options and prices appear at checkout.</p>
+      <p className="print-order-note">Artwork dimensions shown. Frame and mat included. Free Economy shipping in the contiguous U.S. Other shipping options appear at checkout.</p>
       {holidayNote}
       <button className="print-page-cart-btn" disabled={isLoading} onClick={add}>
         {isLoading ? 'Adding…' : `Add to Cart · $${size.price}`}
