@@ -42,10 +42,17 @@ export default function Hero() {
           </div>
         </div>
 
-        {showHolidayGift && (
-          <p className="hero-gift-note">Holiday gift idea · Framed prints from $199</p>
+        {showHolidayGift ? (
+          <Link href="/prints" className="holiday-invitation">
+            <span className="holiday-invitation-label">Holiday gifts</span>
+            <span className="holiday-invitation-title">Your hometown,<br /><em>framed.</em></span>
+            <span className="holiday-invitation-action">
+              Shop prints from $199 <span aria-hidden="true">→</span>
+            </span>
+          </Link>
+        ) : (
+          <Link href="/prints" className="hero-gift-link">Find a framed print of your hometown →</Link>
         )}
-        <Link href="/prints" className="hero-gift-link">Find a framed print of your hometown →</Link>
         <Link href="#explore" className="hero-cta">
           Start Exploring
           <svg 
