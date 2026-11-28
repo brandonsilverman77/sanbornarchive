@@ -67,7 +67,8 @@ export default function TermsPage() {
             <ul>
               <li>
                 <strong>Pricing</strong> — All prices are listed in US dollars and include the print,
-                framing, and standard shipping within the United States.
+                framing, and Economy shipping within the United States. Prices for other shipping
+                options appear at checkout.
               </li>
               <li>
                 <strong>Production time</strong> — Each print is custom framed to order. Please allow
