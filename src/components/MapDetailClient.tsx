@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { printSizesDescription } from '@/lib/shopify-products';
 import PrintPurchase from './PrintPurchase';
 import { isPrintEnabled } from '@/lib/shopify-products';
 import Image from 'next/image';
@@ -137,7 +138,7 @@ export default function MapDetailClient({ map, holidayNote, relatedMaps = [], st
                   </svg>
                   <div>
                     <strong>Giclée print</strong>
-                    <span>100% cotton, acid-free archival paper with fade-resistant inks</span>
+                    <span>Moab Lasal Photo Matte paper</span>
                   </div>
                 </li>
                 <li>
@@ -164,7 +165,7 @@ export default function MapDetailClient({ map, holidayNote, relatedMaps = [], st
                   </svg>
                   <div>
                     <strong>UV-protective glazing</strong>
-                    <span>Crystal-clear acrylic, blocks 99% of UV rays</span>
+                    <span>Clear, UV-filtering standard acrylic</span>
                   </div>
                 </li>
                 <li>
@@ -205,7 +206,7 @@ export default function MapDetailClient({ map, holidayNote, relatedMaps = [], st
               <h3 className="print-page-faq-title">Frequently Asked Questions</h3>
               <details className="print-faq-item">
                 <summary>What materials are used?</summary>
-                <p>Prints are produced using giclée printing on 100% cotton, acid-free archival paper with fade-resistant inks. Frames are sustainably sourced Gallery Natural hardwood with acid-free conservation matting and crystal-clear, UV-protective acrylic glazing.</p>
+                <p>Prints are produced using giclée printing on Moab Lasal Photo Matte paper. Frames are sustainably sourced Gallery Natural hardwood with acid-free conservation matting and crystal-clear, UV-protective acrylic glazing.</p>
               </details>
               <details className="print-faq-item">
                 <summary>How long does shipping take?</summary>
@@ -213,7 +214,7 @@ export default function MapDetailClient({ map, holidayNote, relatedMaps = [], st
               </details>
               <details className="print-faq-item">
                 <summary>What sizes are available?</summary>
-                <p>Prints are available in three sizes: Small (12&quot; longest edge, $139), Medium (18&quot; longest edge, $299), and Large (24&quot; longest edge, $465). All sizes include the frame, mat, glazing, and mounting hardware.</p>
+                <p>Print sizes are {printSizesDescription}. All sizes include the frame, mat, glazing, and mounting hardware.</p>
               </details>
               <details className="print-faq-item">
                 <summary>What is your return policy?</summary>

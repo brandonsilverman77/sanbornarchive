@@ -43,7 +43,7 @@ console.log(`Found ${maps.length} maps`);
 
 // Pricing configuration
 const variants = [
-  { name: 'Small (10⅛ × 12")', price: '139.00', sku_suffix: 'small' },
+  { name: 'Small (10⅛ × 12")', price: '199.00', sku_suffix: 'small' },
   { name: 'Medium (15³⁄₁₆ × 18")', price: '299.00', sku_suffix: 'medium' },
   { name: 'Large (20⅜ × 24")', price: '465.00', sku_suffix: 'large' }
 ];

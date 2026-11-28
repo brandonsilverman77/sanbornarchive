@@ -93,7 +93,7 @@ MAPS = [
 
 # Target longest edge (height) for each size tier, in inches
 SIZE_TIERS = [
-    {"name": "Small", "longest_edge": 12, "price": "139.00"},
+    {"name": "Small", "longest_edge": 12, "price": "199.00"},
     {"name": "Medium", "longest_edge": 18, "price": "299.00"},
     {"name": "Large", "longest_edge": 24, "price": "465.00"},
 ]
