@@ -1,3 +1,4 @@
+import HolidayOrderNote from '@/components/HolidayOrderNote';
 import { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { maps } from '@/data/maps';
@@ -119,7 +120,7 @@ export default async function MapPage({ params }: PageProps) {
       <JsonLd data={getMapJsonLd(map)} />
       {productJsonLd && <JsonLd data={productJsonLd} />}
       {printEnabled && <JsonLd data={getFaqJsonLd()} />}
-      <MapDetailClient map={map} relatedMaps={relatedMaps} stateSlug={stateSlug} />
+      <MapDetailClient map={map} holidayNote={<HolidayOrderNote mapId={map.id} />} relatedMaps={relatedMaps} stateSlug={stateSlug} />
     </>
   );
 }

@@ -2109,3 +2109,19 @@ footer p {
     width: 100%;
   }
 }
+
+.hero-gift-link {
+  display: block;
+  width: fit-content;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  margin: 0 0 1.2rem;
+  font-size: 1.2rem;
+}
+.print-order-note { margin: 0.8rem 0 1.1rem; color: var(--color-ink-light); }
+.gift-selection { padding: 1.2rem 0 3rem; border-bottom: 1px solid var(--color-parchment); }
+.gift-selection > h2, .prints-results-title { font-size: 2rem; margin: 1.5rem clamp(1.5rem, 4vw, 2rem); }
+.prints-reset { text-decoration: underline; cursor: pointer; }
+#city-search { width: min(12rem, 48vw); background-image: none; cursor: text; padding-right: 0.75rem; }
+.holiday-order-note { margin: 0.8rem 0; color: var(--color-accent); }

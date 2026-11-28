@@ -29,12 +29,11 @@ export default function PrintsPage() {
       <Navigation />
       <main className="prints-page">
         <div className="prints-header">
-          <p className="prints-label">Museum-Quality Reproductions</p>
-          <h1 className="prints-title">Archival Prints</h1>
+          <p className="prints-label">The Sanborn Fire Maps Archive</p>
+          <h1 className="prints-title">A framed print of their hometown</h1>
           <p className="prints-description">
-            Each print is produced on archival-quality paper and custom framed
-            with real wood moldings, acid-free matting, and UV-protective acrylic.
-            Handmade in the USA by SimplyFramed.
+            The place they grew up, met, or still call home. Historic Sanborn artwork,
+            printed on cotton paper and framed in natural hardwood. From ${startingPrice}.
           </p>
         </div>
 

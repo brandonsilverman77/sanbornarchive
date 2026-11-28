@@ -1,3 +1,4 @@
+import HolidayOrderNote from '@/components/HolidayOrderNote';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { maps } from '@/data/maps';
@@ -53,7 +54,7 @@ export default async function PrintPage({ params }: PageProps) {
   return (
     <>
       <Navigation />
-      <PrintDetailClient map={map} />
+      <PrintDetailClient map={map} holidayNote={<HolidayOrderNote mapId={map.id} />} />
       <Footer />
     </>
   );

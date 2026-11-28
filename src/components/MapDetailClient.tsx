@@ -1,28 +1,25 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import PrintPurchase from './PrintPurchase';
+import { isPrintEnabled } from '@/lib/shopify-products';
 import Image from 'next/image';
 import Link from 'next/link';
 import { MapImage } from '@/lib/types';
-import { isPrintEnabled, getPrintSizes, getVariantId, type PrintSizeId } from '@/lib/shopify-products';
-import { useCart } from '@/context/CartContext';
 
 interface MapDetailClientProps {
   map: MapImage;
+  holidayNote?: React.ReactNode;
   relatedMaps?: MapImage[];
   stateSlug?: string;
 }
 
-export default function MapDetailClient({ map, relatedMaps = [], stateSlug }: MapDetailClientProps) {
+export default function MapDetailClient({ map, holidayNote, relatedMaps = [], stateSlug }: MapDetailClientProps) {
   const [zoomPosition, setZoomPosition] = useState({ x: 50, y: 50 });
   const [isZooming, setIsZooming] = useState(false);
-  const [selectedSize, setSelectedSize] = useState<PrintSizeId>('medium');
   const imageRef = useRef<HTMLDivElement>(null);
-  const { addToCart, openCart, isLoading } = useCart();
 
   const printEnabled = isPrintEnabled(map.id);
-  const printSizes = printEnabled ? getPrintSizes(map.aspectRatio) : [];
-  const currentSize = printSizes.find((s) => s.id === selectedSize);
 
   const relatedSection = relatedMaps.length > 0 ? (
     <section className="related-maps">
@@ -56,12 +53,6 @@ export default function MapDetailClient({ map, relatedMaps = [], stateSlug }: Ma
     </section>
   ) : null;
 
-  const handleAddToCart = async () => {
-    const variantId = getVariantId(map.id, selectedSize);
-    if (!variantId) return;
-    await addToCart(variantId);
-    openCart();
-  };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!imageRef.current) return;
@@ -72,7 +63,7 @@ export default function MapDetailClient({ map, relatedMaps = [], stateSlug }: Ma
   };
 
   // Print-enabled maps use the print page layout with download button added
-  if (printEnabled && currentSize) {
+  if (printEnabled) {
     return (
       <main className="print-page">
         <nav className="print-page-nav">
@@ -134,6 +125,8 @@ export default function MapDetailClient({ map, relatedMaps = [], stateSlug }: Ma
               <h2 className="print-page-order-title">Order a Museum-Quality Print</h2>
             </div>
 
+            <PrintPurchase map={map} holidayNote={holidayNote} />
+
             {/* What's included */}
             <div className="print-page-includes">
               <h2 className="print-page-section-label">What&apos;s included</h2>
@@ -186,31 +179,6 @@ export default function MapDetailClient({ map, relatedMaps = [], stateSlug }: Ma
               </ul>
             </div>
 
-            {/* Size selector */}
-            <div className="print-page-sizes">
-              <h2 className="print-page-section-label">Select size</h2>
-              <div className="print-size-cards">
-                {printSizes.map((size) => (
-                  <button
-                    key={size.id}
-                    onClick={() => setSelectedSize(size.id)}
-                    className={`print-size-card ${selectedSize === size.id ? 'selected' : ''}`}
-                  >
-                    <span className="print-size-name">{size.name}</span>
-                    <span className="print-size-dimensions">{size.description}</span>
-                    <span className="print-size-price">${size.price}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <button
-              onClick={handleAddToCart}
-              disabled={isLoading}
-              className="print-page-cart-btn"
-            >
-              {isLoading ? 'Adding...' : `Add to Cart · $${currentSize.price}`}
-            </button>
 
             {/* Partner info */}
             <div className="print-page-partner">
@@ -228,7 +196,7 @@ export default function MapDetailClient({ map, relatedMaps = [], stateSlug }: Ma
                   <circle cx="5.5" cy="18.5" r="2.5" />
                   <circle cx="18.5" cy="18.5" r="2.5" />
                 </svg>
-                Ships in 7–10 business days. Free shipping on orders over $200.
+                Custom framed to order in the United States.
               </p>
             </div>
 
@@ -241,7 +209,7 @@ export default function MapDetailClient({ map, relatedMaps = [], stateSlug }: Ma
               </details>
               <details className="print-faq-item">
                 <summary>How long does shipping take?</summary>
-                <p>Each print is custom framed to order and ships in 7–10 business days. Shipping is free on orders over $200.</p>
+                <p>Each print is framed to order. Shipping options and prices depend on the destination and appear at checkout.</p>
               </details>
               <details className="print-faq-item">
                 <summary>What sizes are available?</summary>

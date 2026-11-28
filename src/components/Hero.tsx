@@ -37,7 +37,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* CTA */}
+        <Link href="/prints" className="hero-gift-link">Find a framed print of their hometown →</Link>
         <Link href="#explore" className="hero-cta">
           Start Exploring
           <svg 

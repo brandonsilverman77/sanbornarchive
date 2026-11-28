@@ -1,33 +1,18 @@
 'use client';
 
-import { useState } from 'react';
+import PrintPurchase from './PrintPurchase';
 import Image from 'next/image';
 import Link from 'next/link';
 import { MapImage } from '@/lib/types';
-import { useCart } from '@/context/CartContext';
-import {
-  getPrintSizes,
-  getVariantId,
-  type PrintSizeId,
-} from '@/lib/shopify-products';
 
 interface PrintDetailClientProps {
   map: MapImage;
+  holidayNote?: React.ReactNode;
 }
 
-export default function PrintDetailClient({ map }: PrintDetailClientProps) {
-  const [selectedSize, setSelectedSize] = useState<PrintSizeId>('medium');
-  const { addToCart, openCart, isLoading } = useCart();
+export default function PrintDetailClient({ map, holidayNote }: PrintDetailClientProps) {
 
-  const printSizes = getPrintSizes(map.aspectRatio);
-  const currentSize = printSizes.find((s) => s.id === selectedSize)!;
 
-  const handleAddToCart = async () => {
-    const variantId = getVariantId(map.id, selectedSize);
-    if (!variantId) return;
-    await addToCart(variantId);
-    openCart();
-  };
 
   return (
     <main className="print-page">
@@ -69,6 +54,8 @@ export default function PrintDetailClient({ map }: PrintDetailClientProps) {
             <h1 className="print-page-title">{map.city}, {map.state}</h1>
             <p className="print-page-year">Sanborn Fire Insurance Map, {map.year}</p>
           </header>
+
+          <PrintPurchase map={map} holidayNote={holidayNote} />
 
           {/* What's included */}
           <div className="print-page-includes">
@@ -122,31 +109,6 @@ export default function PrintDetailClient({ map }: PrintDetailClientProps) {
             </ul>
           </div>
 
-          {/* Size selector */}
-          <div className="print-page-sizes">
-            <h2 className="print-page-section-label">Select size</h2>
-            <div className="print-size-cards">
-              {printSizes.map((size) => (
-                <button
-                  key={size.id}
-                  onClick={() => setSelectedSize(size.id)}
-                  className={`print-size-card ${selectedSize === size.id ? 'selected' : ''}`}
-                >
-                  <span className="print-size-name">{size.name}</span>
-                  <span className="print-size-dimensions">{size.description}</span>
-                  <span className="print-size-price">${size.price}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <button
-            onClick={handleAddToCart}
-            disabled={isLoading}
-            className="print-page-cart-btn"
-          >
-            {isLoading ? 'Adding...' : `Add to Cart · $${currentSize.price}`}
-          </button>
 
           {/* Partner info */}
           <div className="print-page-partner">
@@ -164,7 +126,7 @@ export default function PrintDetailClient({ map }: PrintDetailClientProps) {
                 <circle cx="5.5" cy="18.5" r="2.5" />
                 <circle cx="18.5" cy="18.5" r="2.5" />
               </svg>
-              Ships in 7–10 business days. Free shipping on orders over $200.
+              Custom framed to order in the United States.
             </p>
           </div>
 
@@ -177,7 +139,7 @@ export default function PrintDetailClient({ map }: PrintDetailClientProps) {
             </details>
             <details className="print-faq-item">
               <summary>How long does shipping take?</summary>
-              <p>Each print is custom framed to order and ships in 7–10 business days. Shipping is free on orders over $200.</p>
+              <p>Each print is framed to order. Shipping options and prices depend on the destination and appear at checkout.</p>
             </details>
             <details className="print-faq-item">
               <summary>What sizes are available?</summary>
