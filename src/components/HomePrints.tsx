@@ -1,0 +1,28 @@
+import Link from 'next/link';
+
+export default function HomePrints() {
+  // eslint-disable-next-line react-hooks/purity -- Evaluated when the server regenerates the homepage.
+  const now = Date.now();
+  const showHolidayGift = now >= Date.parse('2026-11-28T00:00:00-05:00')
+    && now < Date.parse('2026-12-26T00:00:00-05:00');
+
+  return (
+    <section className="home-prints" aria-labelledby="home-prints-title">
+      <div>
+        <h2 id="home-prints-title">Framed prints from the archive</h2>
+        <p>Historic atlas title pages, reproduced on matte paper and framed in natural hardwood.</p>
+      </div>
+      {showHolidayGift ? (
+        <Link href="/prints" className="holiday-invitation">
+          <span className="holiday-invitation-label">Holiday gifts</span>
+          <span className="holiday-invitation-title">Your hometown,<br /><em>framed.</em></span>
+          <span className="holiday-invitation-action">
+            Shop prints from $199 <span aria-hidden="true">→</span>
+          </span>
+        </Link>
+      ) : (
+        <Link href="/prints" className="home-prints-link">Find a framed print of your hometown →</Link>
+      )}
+    </section>
+  );
+}

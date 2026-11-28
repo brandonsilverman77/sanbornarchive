@@ -1,5 +1,6 @@
 import { Navigation, Hero, ImageGrid, About, Footer } from '@/components';
 import JsonLd from '@/components/JsonLd';
+import HomePrints from '@/components/HomePrints';
 import { getCollectionPageJsonLd } from '@/lib/jsonld';
 
 // Refresh the seasonal gift message while keeping the homepage cacheable.
@@ -12,6 +13,7 @@ export default function Home() {
       <Navigation />
       <main>
         <Hero />
+        <HomePrints />
         <ImageGrid />
         <About />
       </main>
