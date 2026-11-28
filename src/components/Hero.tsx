@@ -2,11 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 export default function Hero() {
-  // eslint-disable-next-line react-hooks/purity -- Evaluated when the server regenerates the homepage.
-  const now = Date.now();
-  const showHolidayGift = now >= Date.parse('2026-11-28T00:00:00-05:00')
-    && now < Date.parse('2026-12-26T00:00:00-05:00');
-
   return (
     <section className="hero">
       {/* Content */}
@@ -42,17 +37,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {showHolidayGift ? (
-          <Link href="/prints" className="holiday-invitation">
-            <span className="holiday-invitation-label">Holiday gifts</span>
-            <span className="holiday-invitation-title">Your hometown,<br /><em>framed.</em></span>
-            <span className="holiday-invitation-action">
-              Shop prints from $199 <span aria-hidden="true">→</span>
-            </span>
-          </Link>
-        ) : (
-          <Link href="/prints" className="hero-gift-link">Find a framed print of your hometown →</Link>
-        )}
         <Link href="#explore" className="hero-cta">
           Start Exploring
           <svg 
