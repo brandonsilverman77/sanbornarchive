@@ -11,7 +11,7 @@ export default function HomePrints() {
       <section aria-labelledby="home-prints-title">
         <Link href="/prints" className="holiday-banner">
           <span className="holiday-banner-label">Holiday gifts</span>
-          <h2 id="home-prints-title">Your hometown, <em>framed.</em></h2>
+          <h2 id="home-prints-title">Holiday Sale!</h2>
           <span className="holiday-banner-action">
             Shop prints from $199 <span aria-hidden="true">→</span>
           </span>
