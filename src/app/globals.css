@@ -2137,63 +2137,65 @@ footer p {
   line-height: 1.45;
 }
 
-.holiday-invitation {
-  --pine: #143a2e;
+.holiday-banner {
   position: relative;
   isolation: isolate;
   display: grid;
   align-content: center;
-  width: min(100%, 29rem);
-  padding: 1.15rem 1.4rem 1.25rem;
+  min-height: clamp(9rem, 12vw, 11rem);
+  padding: 1.3rem max(clamp(1.5rem, 5vw, 4rem), calc((100% - 1272px) / 2));
   color: #fff4dc;
-  background: var(--pine);
-  text-align: left;
+  background: #103333;
+  border-block: 1px solid #bda16a;
   text-decoration: none;
 }
 
-.holiday-invitation::before {
+.holiday-banner::before {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 38%;
-  background: url('/holiday-village.webp') right center / cover no-repeat;
-  mask-image: linear-gradient(to right, transparent, black 25%);
+  inset: 0 0 0 auto;
+  width: min(75%, 57rem);
+  background: url('/holiday-village-panorama.webp') right 54% / cover no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 32%);
 }
 
-.holiday-invitation::after {
-  content: '';
-  position: absolute;
-  inset: 5px;
-  border: 1px solid rgb(220 198 145 / 52%);
-  pointer-events: none;
+.holiday-banner:focus-visible {
+  outline: 3px solid #f3d691;
+  outline-offset: -5px;
 }
 
-.holiday-invitation-label {
+.holiday-banner-label {
   color: #dfc998;
   font-size: .75rem;
   letter-spacing: .15em;
   text-transform: uppercase;
 }
 
-.holiday-invitation-title {
+.holiday-banner h2 {
   margin: .3rem 0 .5rem;
-  font-size: clamp(1.6rem, 2.4vw, 2rem);
-  line-height: .98;
+  font-size: clamp(1.8rem, 3.1vw, 2.8rem);
+  font-weight: 500;
+  line-height: 1.05;
 }
 
-.holiday-invitation-action {
+.holiday-banner-action {
   width: fit-content;
   border-bottom: 1px solid rgb(223 201 152 / 55%);
   font-size: 1rem;
   line-height: 1.4;
 }
 
-.holiday-invitation:hover .holiday-invitation-action,
-.holiday-invitation:focus-visible .holiday-invitation-action {
+.holiday-banner:hover .holiday-banner-action,
+.holiday-banner:focus-visible .holiday-banner-action {
   border-color: currentColor;
 }
 
 @media (max-width: 768px) {
+  .holiday-banner::before {
+    width: 71%;
+    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / .25) 32%, black 72%);
+  }
   .home-prints {
     grid-template-columns: minmax(0, 29rem);
     justify-content: center;
@@ -2204,14 +2206,11 @@ footer p {
 
 @media (max-width: 400px) {
   .hero-stats { gap: clamp(.75rem, 5vw, 1.25rem); }
-  .holiday-invitation { padding-inline: 1rem; }
-  .holiday-invitation::before { left: 49%; }
 }
 
-@media (max-width: 350px) {
-  .holiday-invitation::before { left: 55%; }
-  .holiday-invitation-title { font-size: 1.45rem; }
-  .holiday-invitation-action { font-size: .95rem; }
+@media (max-width: 480px) {
+  .holiday-banner h2 { max-width: 8em; }
+  .holiday-banner h2 em { display: block; }
 }
 
 .home-prints-link {
