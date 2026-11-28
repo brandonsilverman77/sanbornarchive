@@ -554,6 +554,8 @@ footer p {
 }
 
 .print-page-nav {
+  position: static;
+  background: none;
   padding: 1rem 2rem;
 }
 
