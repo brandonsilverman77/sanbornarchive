@@ -2112,6 +2112,12 @@ footer p {
   }
 }
 
+.hero-gift-note {
+  margin-bottom: 0.3rem;
+  color: var(--color-ink-light);
+  font-weight: 600;
+}
+
 .hero-gift-link {
   display: block;
   width: fit-content;
